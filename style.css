@@ -88,3 +88,54 @@ select {
     transform: translateY(0);
   }
 }
+
+
+/* =========================
+   MOBILE OPTIMIZATION
+   ========================= */
+@media (max-width: 768px) {
+
+  .title {
+    font-size: 1.9rem;
+  }
+
+  select {
+    font-size: 1.1rem;
+    padding: 16px;
+  }
+
+  .card {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 18px;
+  }
+
+  .serial {
+    align-self: flex-start;
+    font-size: 1rem;
+  }
+
+  .card img {
+    width: 100%;
+    height: auto;
+    max-height: 220px;
+  }
+
+  .card video {
+    width: 100%;
+    height: auto;
+    max-height: 280px;
+  }
+
+  .card h3 {
+    font-size: 1.1rem;
+    margin-top: 10px;
+  }
+
+  .card p {
+    font-size: 0.95rem;
+  }
+}
+button, select, video {
+  touch-action: manipulation;
+}
