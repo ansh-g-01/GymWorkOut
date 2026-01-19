@@ -1,6 +1,6 @@
 * {
   box-sizing: border-box;
-  font-family: 'Segoe UI', sans-serif;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
 }
 
 body {
@@ -11,7 +11,7 @@ body {
 }
 
 .container {
-  max-width: 900px;
+  max-width: 1000px;
   margin: auto;
   padding: 30px 20px;
 }
@@ -19,69 +19,81 @@ body {
 .title {
   text-align: center;
   font-size: 2.4rem;
+  font-weight: 700;
 }
 
 .subtitle {
   text-align: center;
   color: #555;
-  margin-bottom: 25px;
+  margin-bottom: 30px;
 }
 
+/* Select */
 select {
   width: 100%;
-  padding: 14px;
-  font-size: 1rem;
-  border-radius: 10px;
+  padding: 16px;
+  font-size: 1.05rem;
+  border-radius: 14px;
   border: none;
-  margin-bottom: 30px;
   outline: none;
+  margin-bottom: 30px;
+  background: linear-gradient(135deg, #ffffff, #f1f1f1);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.12);
 }
 
 .schedule {
   display: grid;
-  gap: 20px;
+  gap: 22px;
 }
 
-/* Exercise Card */
+/* Card */
 .card {
-  background: rgba(255,255,255,0.85);
-  border-radius: 16px;
-  padding: 20px;
   display: flex;
   gap: 20px;
-  align-items: center;
-  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
-  animation: fadeIn 0.4s ease;
+  padding: 22px;
+  border-radius: 20px;
+  backdrop-filter: blur(14px);
+  background: linear-gradient(
+    145deg,
+    rgba(255,255,255,0.65),
+    rgba(255,255,255,0.35)
+  );
+  border: 1px solid rgba(255,255,255,0.3);
+  box-shadow: 0 20px 45px rgba(0,0,0,0.1);
+  animation: fadeIn 0.35s ease;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 28px 60px rgba(0,0,0,0.15);
+}
+
+.serial {
+  font-weight: 700;
+  font-size: 1.2rem;
+  color: #777;
+  min-width: 30px;
 }
 
 .card img,
 .card video {
-  width: 320px;
-  height: 320px;
-  border-radius: 12px;
+  width: 300px;
+  height: 300px;
+  border-radius: 16px;
   object-fit: cover;
 }
 
-.card h3 {
+.info h3 {
   margin: 0;
+  font-size: 1.15rem;
+  font-weight: 600;
 }
 
-.card p {
-  margin: 6px 0 0;
-  color: #555;
-}
-
-.serial {
-  font-weight: bold;
-  font-size: 1.2rem;
-  color: #888;
-}
-
-/* Animation */
 @keyframes fadeIn {
   from {
     opacity: 0;
-    transform: translateY(10px);
+    transform: translateY(12px);
   }
   to {
     opacity: 1;
@@ -89,53 +101,34 @@ select {
   }
 }
 
-
-/* =========================
-   MOBILE OPTIMIZATION
-   ========================= */
+/* ===== MOBILE ===== */
 @media (max-width: 768px) {
-
   .title {
     font-size: 1.9rem;
   }
 
-  select {
-    font-size: 1.1rem;
-    padding: 16px;
-  }
-
   .card {
     flex-direction: column;
-    align-items: stretch;
     padding: 18px;
   }
 
   .serial {
-    align-self: flex-start;
     font-size: 1rem;
   }
 
-  .card img {
-    width: 100%;
-    height: auto;
-    max-height: 220px;
-  }
-
+  .card img,
   .card video {
     width: 100%;
     height: auto;
-    max-height: 280px;
+    max-height: 260px;
   }
 
-  .card h3 {
-    font-size: 1.1rem;
+  .info h3 {
     margin-top: 10px;
-  }
-
-  .card p {
-    font-size: 0.95rem;
+    font-size: 1.05rem;
   }
 }
+
 button, select, video {
   touch-action: manipulation;
 }

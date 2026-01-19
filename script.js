@@ -1,101 +1,180 @@
+/* =====================================================
+   EXERCISE REGISTRY
+   (ALL media stored in /assets/)
+   ===================================================== */
+
+const EXERCISES = {
+
+  /* ---------- PUSH (MONDAY) ---------- */
+  flat_db_press: { name: "Flat DB Press", media: "assets/flat-db-press.gif" },
+  bb_shoulder_press: { name: "BB Shoulder Press", media: "assets/bb-shoulder-press.gif" },
+  cable_front_raise: { name: "Cable Front Raise", media: "assets/cable-front-raise.gif" },
+  pec_fly_machine: { name: "Pec Fly Machine", media: "assets/pec-fly.gif" },
+  incline_smith_press: { name: "Incline Smith Machine Press", media: "assets/Smith-Machine-Incline-Bench-Press.gif" },
+  db_lateral_raise: { name: "DB Lateral Raise", media: "assets/Dumbbell-Lateral-Raise.gif" },
+  decline_machine_press: { name: "Decline Machine Press", media: "assets/decline-machine-press.mp4" },
+  triceps_pushdown: { name: "Triceps Cable Pushdown", media: "assets/Pushdown.gif" },
+  reverse_pec_fly: { name: "Reverse Pec Fly", media: "assets/Rear-Delt-Machine-Flys.gif" },
+  triceps_dips: { name: "Triceps Dips Machine", media: "assets/220.gif" },
+
+  /* ---------- LOWER BODY (TUESDAY) ---------- */
+  wide_squat: { name: "Wide Squats – 4 sets", media: "assets/Wide-Stance-Squat.gif" },
+  hip_thrust: { name: "Hip Thrust / Hip Bridge – 4 sets", media: "assets/hip-thrust.mp4" },
+  leg_press: { name: "Leg Press", media: "assets/leg-press.gif" },
+  hip_extension: { name: "Hip Extension", media: "assets/hipthrust.gif" },
+  leg_extension: { name: "Leg Extension", media: "assets/leg-extension.gif" },
+  leg_curl: { name: "Leg Curl", media: "assets/legcurls.gif" },
+  stiff_leg_deadlift: { name: "Stiff Leg Deadlift", media: "assets/Stiff-Leg-Deadlift.gif" },
+  seated_calf_raise: { name: "Seated Calf Raises", media: "assets/Lever-Seated-Calf-Raise.gif" },
+
+  /* ---------- ABS (WEDNESDAY) ---------- */
+  abs_machine: { name: "Abs Machine", media: "assets/absmachine.gif" },
+  side_machine: { name: "Side Machine", media: "assets/side-machine.gif" },
+  reverse_crunch: { name: "Reverse Crunches", media: "assets/reverse-crunch.gif" },
+  toe_touch_crunch: { name: "Normal Crunches (Toe Touch)", media: "assets/toe-touch-crunch.gif" },
+  seated_v_crunch: { name: "Seated V Crunch", media: "assets/seated-v-crunch.gif" },
+  half_circle: { name: "Half Circle", media: "assets/half-circle.gif" },
+  cycling_twist: { name: "Cycling Twist", media: "assets/cycling-twist.gif" },
+  mountain_climbers: { name: "Mountain Climbers", media: "assets/mountain-climbers.gif" },
+  side_v_crunch: { name: "Side V Crunch (Unilateral)", media: "assets/sidecrunch.gif" },
+  scissor_flutter: { name: "Scissor Flutter", media: "assets/scissor-flutter.gif" },
+  boat_pose: { name: "Boat Pose", media: "assets/Boat-Pose.gif" },
+  plank: { name: "Plank (Final Round)", media: "assets/plank.gif" },
+
+  /* ---------- PULL (THURSDAY) ---------- */
+  deadlift: { name: "Deadlift – 4 sets", media: "assets/deadlift.mp4" },
+  bent_over_row: { name: "Bent Over Barbell Row", media: "assets/bent-over-row.mp4" },
+  biceps_cable_curl: { name: "Biceps Cable Curl", media: "assets/biceps-cable-curl.mp4" },
+  lat_pulldown: { name: "Lat Pulldown", media: "assets/lat-pulldown.mp4" },
+  straight_arm_pulldown: { name: "Straight Arm Pulldown", media: "assets/straight-arm-pulldown.jpeg" },
+  supported_db_row: { name: "Supported DB Row", media: "assets/supported-db-row.mp4" },
+  preacher_curl: { name: "Preacher Curl", media: "assets/preacher-curl.mp4" },
+  seated_row: { name: "Seated Row", media: "assets/seated-row.mp4" },
+  db_hammer_hold: { name: "DB Hammer Hold", media: "assets/db-hammer-hold.mp4" },
+
+  /* ---------- FUNCTIONAL (FRIDAY) ---------- */
+  db_squat_raise: { name: "DB Raise with Squats – 20 reps", media: "assets/dbraise.gif" },
+  db_snatch: { name: "DB Snatch – 10 reps", media: "assets/dumbellsnatch.gif" },
+  monster_walk: { name: "Monster Walk – 10 reps", media: "assets/monsterwalk.gif" },
+  kettlebell_swing: { name: "Kettlebell Swings – 20 reps", media: "assets/kettle.gif" },
+  shoulder_toe_touch: { name: "Shoulder Toe Touch", media: "assets/shoulder-toe-touch.gif" },
+  plate_snatch: { name: "Plate Snatch", media: "assets/plate-snatch.mp4" },
+  ball_squat: { name: "Ball Squats", media: "assets/ballsquat.gif" },
+  burpees: { name: "Burpees", media: "assets/funny-burpees.gif" },
+  sled_push: { name: "Sled Push", media: "assets/sled.gif" },
+  battle_rope: { name: "Battle Rope", media: "assets/battlerope.gif" },
+
+  /* ---------- SATURDAY ---------- */
+  shoulder_press_machine: { name: "Shoulder Press Machine", media: "assets/shoulderpressmachine.gif" },
+  flat_bb_press: { name: "Flat Barbell Chest Press", media: "assets/flatbbpress.gif" },
+  lateral_raise: { name: "Lateral Raise", media: "assets/Dumbbell-Lateral-Raise.gif" }
+};
+
+/* =====================================================
+   DAY CONFIG (IDS ONLY)
+   ===================================================== */
+
 const scheduleData = {
+
   monday: {
     theme: "linear-gradient(135deg, #f6d365, #fda085)",
-    exercises: [
-      { name: "Flat DB Press", description: "", media: "assets/monday/flat-db-press.mp4" },
-      { name: "BB Shoulder Press", description: "", media: "assets/monday/bb-shoulder-press.mp4" },
-      { name: "Cable Front Raise", description: "", media: "assets/monday/cable-front-raise.gif" },
-      { name: "Pec Fly Machine", description: "", media: "assets/monday/pec-fly.jpg" },
-      { name: "Incline Smith Machine Press", description: "", media: "assets/monday/incline-smith-press.mp4" },
-      { name: "DB Lateral Raise", description: "", media: "assets/monday/db-lateral-raise.gif" },
-      { name: "Decline Machine Press", description: "", media: "assets/monday/decline-machine-press.mp4" },
-      { name: "Triceps Cable Pushdown", description: "", media: "assets/monday/triceps-pushdown.gif" },
-      { name: "Reverse Pec Fly", description: "", media: "assets/monday/reverse-pec-fly.gif" },
-      { name: "Triceps Dips Machine", description: "", media: "assets/monday/triceps-dips.mp4" }
+    exerciseIds: [
+      "flat_db_press",
+      "bb_shoulder_press",
+      "cable_front_raise",
+      "pec_fly_machine",
+      "incline_smith_press",
+      "db_lateral_raise",
+      "decline_machine_press",
+      "triceps_pushdown",
+      "reverse_pec_fly",
+      "triceps_dips"
     ]
   },
 
   tuesday: {
     theme: "linear-gradient(135deg, #a1c4fd, #c2e9fb)",
-    exercises: [
-      { name: "Wide Squats – 4 sets", description: "", media: "assets/tuesday/wide-squat.mp4" },
-      { name: "Hip Thrust / Hip Bridge – 4 sets", description: "", media: "assets/tuesday/hip-thrust.mp4" },
-      { name: "Leg Press", description: "", media: "assets/tuesday/leg-press.mp4" },
-      { name: "Hip Extension", description: "", media: "assets/tuesday/hip-extension.gif" },
-      { name: "Leg Extension", description: "", media: "assets/tuesday/leg-extension.mp4" },
-      { name: "Leg Curl", description: "", media: "assets/tuesday/leg-curl.mp4" },
-      { name: "Stiff Leg Deadlift", description: "", media: "assets/tuesday/stiff-leg-deadlift.mp4" },
-      { name: "Seated Calf Raises", description: "", media: "assets/tuesday/seated-calf-raise.gif" }
+    exerciseIds: [
+      "wide_squat",
+      "hip_thrust",
+      "leg_press",
+      "hip_extension",
+      "leg_extension",
+      "leg_curl",
+      "stiff_leg_deadlift",
+      "seated_calf_raise"
     ]
   },
 
   wednesday: {
     theme: "linear-gradient(135deg, #d4fc79, #96e6a1)",
-    exercises: [
-      { name: "Abs Machine", description: "", media: "assets/wednesday/abs-machine.mp4" },
-      { name: "Side Machine", description: "", media: "assets/wednesday/side-machine.mp4" },
-      { name: "Reverse Crunches", description: "", media: "assets/wednesday/reverse-crunch.mp4" },
-      { name: "Normal Crunches (Toe Touch)", description: "", media: "assets/wednesday/toe-touch-crunch.gif" },
-      { name: "Seated V Crunch", description: "", media: "assets/wednesday/seated-v-crunch.mp4" },
-      { name: "Half Circle", description: "", media: "assets/wednesday/half-circle.gif" },
-      { name: "Cycling Twist", description: "", media: "assets/wednesday/cycling-twist.mp4" },
-      { name: "Mountain Climbers", description: "", media: "assets/wednesday/mountain-climbers.mp4" },
-      { name: "Side V Crunch (Unilateral)", description: "", media: "assets/wednesday/side-v-crunch.mp4" },
-      { name: "Scissor Flutter", description: "", media: "assets/wednesday/scissor-flutter.gif" },
-      { name: "Boat Pose", description: "", media: "assets/wednesday/boat-pose.jpg" },
-      { name: "Plank (Final Round)", description: "", media: "assets/wednesday/plank.mp4" }
+    exerciseIds: [
+      "abs_machine",
+      "side_machine",
+      "reverse_crunch",
+      "toe_touch_crunch",
+      "seated_v_crunch",
+      "half_circle",
+      "cycling_twist",
+      "mountain_climbers",
+      "side_v_crunch",
+      "scissor_flutter",
+      "boat_pose",
+      "plank"
     ]
   },
 
   thursday: {
-    theme: "linear-gradient(135deg, #0a0b0aff, #8fd3f4)",
-    exercises: [
-      { name: "Deadlift – 4 sets", description: "", media: "assets/thursday/deadlift.mp4" },
-      { name: "Bent Over Barbell Row", description: "", media: "assets/thursday/bent-over-row.mp4" },
-      { name: "Biceps Cable Curl", description: "", media: "assets/thursday/biceps-cable-curl.mp4" },
-      { name: "Lat Pulldown", description: "", media: "assets/thursday/lat-pulldown.mp4" },
-      { name: "Straight Arm Pulldown", description: "", media: "assets/thursday/straight-arm-pulldown.jpeg" },
-      { name: "Supported DB Row", description: "", media: "assets/thursday/supported-db-row.mp4" },
-      { name: "Preacher Curl", description: "", media: "assets/thursday/preacher-curl.mp4" },
-      { name: "Seated Row", description: "", media: "assets/thursday/seated-row.mp4" },
-      { name: "DB Hammer Hold", description: "", media: "assets/thursday/db-hammer-hold.mp4" }
+    theme: "linear-gradient(135deg, #0a0b0a, #8fd3f4)",
+    exerciseIds: [
+      "deadlift",
+      "bent_over_row",
+      "biceps_cable_curl",
+      "lat_pulldown",
+      "straight_arm_pulldown",
+      "supported_db_row",
+      "preacher_curl",
+      "seated_row",
+      "db_hammer_hold"
     ]
   },
 
   friday: {
     theme: "linear-gradient(135deg, #fccb90, #d57eeb)",
-    exercises: [
-      { name: "DB Raise with Squats – 20 reps", description: "", media: "assets/friday/db-squat-raise.mp4" },
-      { name: "DB Snatch – 10 reps", description: "", media: "assets/friday/db-snatch.mp4" },
-      { name: "Monster Walk – 10 reps", description: "", media: "assets/friday/monster-walk.gif" },
-      { name: "Kettlebell Swings – 20 reps", description: "", media: "assets/friday/kettlebell-swing.mp4" },
-      { name: "Mountain Climbers – 20 reps", description: "", media: "assets/friday/mountain-climbers.mp4" },
-      { name: "Shoulder Toe Touch", description: "", media: "assets/friday/shoulder-toe-touch.gif" },
-      { name: "Plate Snatch", description: "", media: "assets/friday/plate-snatch.mp4" },
-      { name: "Ball Squats", description: "", media: "assets/friday/ball-squat.gif" },
-      { name: "Burpees", description: "", media: "assets/friday/burpees.mp4" },
-      { name: "Sled Push", description: "", media: "assets/friday/sled-push.mp4" },
-      { name: "Battle Rope", description: "", media: "assets/friday/battle-rope.mp4" }
+    exerciseIds: [
+      "db_squat_raise",
+      "db_snatch",
+      "monster_walk",
+      "kettlebell_swing",
+      "mountain_climbers",
+      "shoulder_toe_touch",
+      "plate_snatch",
+      "ball_squat",
+      "burpees",
+      "sled_push",
+      "battle_rope"
     ]
   },
 
   saturday: {
     theme: "linear-gradient(135deg, #fbc2eb, #a6c1ee)",
-    exercises: [
-      { name: "Deadlift", description: "", media: "assets/saturday/deadlift.mp4" },
-      { name: "Leg Curl", description: "", media: "assets/saturday/leg-curl.mp4" },
-      { name: "Shoulder Press Machine", description: "", media: "assets/saturday/shoulder-press.mp4" },
-      { name: "Leg Press", description: "", media: "assets/saturday/leg-press.mp4" },
-      { name: "Bent Over Row", description: "", media: "assets/saturday/bent-over-row.mp4" },
-      { name: "Seated Row", description: "", media: "assets/saturday/seated-row.mp4" },
-      { name: "Lateral Raise", description: "", media: "assets/saturday/lateral-raise.gif" },
-      { name: "Leg Extension", description: "", media: "assets/saturday/leg-extension.mp4" },
-      { name: "Flat Barbell Chest Press", description: "", media: "assets/saturday/flat-bb-press.mp4" }
+    exerciseIds: [
+      "deadlift",
+      "leg_curl",
+      "shoulder_press_machine",
+      "leg_press",
+      "bent_over_row",
+      "seated_row",
+      "lateral_raise",
+      "leg_extension",
+      "flat_bb_press"
     ]
   }
 };
 
-/* ========= LOGIC (DO NOT TOUCH) ========= */
+/* =====================================================
+   RENDER LOGIC (UNCHANGED UX)
+   ===================================================== */
 
 const daySelector = document.getElementById("daySelector");
 const scheduleDiv = document.getElementById("schedule");
@@ -104,27 +183,30 @@ daySelector.addEventListener("change", () => {
   const day = daySelector.value;
   scheduleDiv.innerHTML = "";
 
-  if (!day) return;
+  if (!day || !scheduleData[day]) return;
 
   document.body.style.background = scheduleData[day].theme;
 
-  scheduleData[day].exercises.forEach((ex, index) => {
-    const card = document.createElement("div");
-    card.className = ex.media.endsWith(".mp4") ? "card video-card" : "card";
+  scheduleData[day].exerciseIds.forEach((id, index) => {
+    const ex = EXERCISES[id];
+    if (!ex) return;
 
-    const mediaTag = ex.media.endsWith(".mp4")
-      ? `
-        <video controls muted playsinline preload="metadata">
-          <source src="${ex.media}" type="video/mp4">
-        </video>`
+    const card = document.createElement("div");
+    card.className = "card";
+
+    const isVideo = ex.media.endsWith(".mp4");
+
+    const media = isVideo
+      ? `<video controls muted playsinline preload="metadata">
+           <source src="${ex.media}" type="video/mp4">
+         </video>`
       : `<img src="${ex.media}" alt="${ex.name}">`;
 
     card.innerHTML = `
       <div class="serial">${index + 1}</div>
-      ${mediaTag}
-      <div>
+      ${media}
+      <div class="info">
         <h3>${ex.name}</h3>
-        <p>${ex.description}</p>
       </div>
     `;
 
